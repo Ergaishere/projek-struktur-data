@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Bengkel Motor Smart Service</title>
+    <style>
+        body { font-family: Arial; background:#f4f6f8; margin:0; }
+        header { background:#1e88e5; color:white; padding:20px; text-align:center; }
+        .container { width:90%; max-width:1100px; margin:30px auto; }
+        .card { background:white; padding:20px; border-radius:8px; margin-bottom:20px; }
+        input, button { padding:8px; width:100%; margin-bottom:10px; }
+        button { background:#1e88e5; color:white; border:none; cursor:pointer; }
+        .danger { background:#e53935; }
+        table { width:100%; border-collapse:collapse; }
+        th, td { border:1px solid #ccc; padding:8px; text-align:center; }
+        th { background:#eee; }
+        .error { background:#ffebee; color:#c62828; padding:10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Bengkel Motor Smart Service</h1>
+    <p>Max-Heap & Binary Search Tree</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Tambah Motor</h2>
+<form method="post">
+<input type="hidden" name="action" value="add">
+<input type="text" name="nama" placeholder="Nama Pemilik" required>
+<input type="text" name="plat" placeholder="Nomor Plat" required>
+<input type="text" name="kerusakan" placeholder="Jenis Kerusakan" required>
+<input type="number" name="tingkat" placeholder="Tingkat Kerusakan" required>
+<button type="submit">Tambah</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Panggil Motor Prioritas</h2>
+<form method="post">
+<input type="hidden" name="action" value="call">
+<button type="submit" class="danger">Panggil</button>
+</form>
+{% if last_called %}
+<p><b>Dipanggil:</b> {{ last_called }}</p>
+{% endif %}
+</div>
+
+<div class="card">
+<h2>Cari Motor</h2>
+<form method="post">
+<input type="hidden" name="action" value="search">
+<input type="text" name="plat" placeholder="Nomor Plat">
+<button type="submit">Cari</button>
+</form>
+{% if search_result %}
+<p>Hasil: {{ search_result }}</p>
+{% endif %}
+</div>
+
+<div class="card">
+<h2>Hapus Motor</h2>
+<form method="post">
+<input type="hidden" name="action" value="delete">
+<input type="text" name="plat" placeholder="Nomor Plat">
+<button type="submit" class="danger">Hapus</button>
+</form>
+</div>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<div class="card">
+<h2>Antrian Servis (Heap)</h2>
+<table>
+<tr><th>No</th><th>Motor</th><th>Prioritas</th></tr>
+{% for m in queue %}
+<tr><td>{{ loop.index }}</td><td>{{ m }}</td><td>{{ m.tingkat }}</td></tr>
+{% endfor %}
+</table>
+</div>
+
+<div class="card">
+<h2>Data Motor (BST)</h2>
+<table>
+<tr><th>No</th><th>Motor</th></tr>
+{% for m in motors %}
+<tr><td>{{ loop.index }}</td><td>{{ m }}</td></tr>
+{% endfor %}
+</table>
+</div>
+
+</div>
+</body>
+</html>
